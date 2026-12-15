@@ -15,5 +15,6 @@ Open items for this repository. Technical future work on the verifier itself is 
 
 ## Verification of this release
 
-- [ ] Run `colab/nn_verifier_quickstart.ipynb` on Colab end to end (CPU cells 0–3, then the GPU cell) and record the result.
+- [x] Run `colab/nn_verifier_quickstart.ipynb` on Colab, CPU cells 0–3 (2026-12-15: toy verified in 6.2 s, ACAS Xu 1_1 prop_4 verified in 16.8 s).
+- [ ] Run the GPU cell (cell 4) of the Colab notebook on a T4 runtime.
 - [ ] Run the full test suite on the reference platform (Windows, Python 3.12, pinned versions). The release was tested on Linux / Python 3.13: 656 passed, 42 skipped (mostly benchmarks that were not downloaded).
