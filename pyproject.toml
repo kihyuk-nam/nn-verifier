@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nn_verifier"
+version = "0.0.1"
+description = "Neural network verifier: bound propagation (IBP, CROWN, zonotope) + branch-and-bound + falsification, VNN-COMP conventions"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+# 핀은 envs/requirements.txt와 같다(기준 플랫폼 Windows, 2026-09-28; onnxruntime 버전은 recheck 기준이라 고정).
+# torch는 CPU 휠(+cpu)이 기준이지만 PyPI에는 +cpu 로컬 버전이 없으므로 여기서는 2.14.0만 적는다 —
+# CPU 휠 설치는 envs/requirements.txt(--extra-index-url download.pytorch.org/whl/cpu)로 한다(docs/INSTALL.md).
+dependencies = [
+  "torch==2.14.0",
+  "numpy==2.5.3",
+  "scipy==1.18.1",
+  "onnx==1.23.0",
+  "onnxruntime==1.30.0",
+]
+
+[project.optional-dependencies]
+# 잎 정확 판정(leaf exact decision; --leaf z3|milp). 없으면 해당 옵션·테스트는 skip.
+leaf = ["z3-solver==5.1.0.0", "ortools==9.15.6755"]
+# GPU(Colab T4 등, HANDOFF-10 @cuda 프리셋). torch CUDA 휠은 PyPI 기본 휠이 CUDA판이므로 추가 패키지 없음 — 표식용.
+gpu = []
+# lirpa 오라클 엔진(HANDOFF-08-L F14-0, 검토 v0.3 L-1): 선택 의존, 커밋 고정. auto_LiRPA 5a098e8은 torch>=2.0,<2.12 · Python ~=3.11.0을
+# 요구하므로 envs/requirements.txt(torch 2.14.0+cpu)와 같은 venv에 들어가지 않는다 — 별도 venv(py3.11 + torch 2.11.0)에서만 설치한다
+# (docs/HANDOFF-08-merge-notes.md). 미설치면 lirpa 관련 테스트는 skip. 대회 제출본(참가검토 §6-6)에서는 켜지 않는다(CLI --abstraction 선택지에 없음).
+lirpa = ["auto_LiRPA @ git+https://github.com/Verified-Intelligence/auto_LiRPA@5a098e8"]
+dev = ["pytest==9.1.1", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["slow: 60 s 이상 걸리는 테스트 (TinyYOLO 등)"]
+
+# HANDOFF-17 17-0 (H17-4, DECISIONS -184): ruff format 서식 커밋 1회 + lint. line-length 150 = 이 저장소의 실제 줄 폭(120 초과 1,420줄·150 초과 74줄,
+# 2026-11-06 실측)에 맞춘 값 — 알고리즘·동작과 무관한 서식 설정. 검사 규칙은 pyflakes·pycodestyle 오류·경고만(E4·E7·E9·F·W).
+[tool.ruff]
+line-length = 150
+target-version = "py311"
+extend-exclude = ["benchmarks", "colab", "docs", "results", "envs", "logs"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "W"]
+
+[tool.ruff.format]
+quote-style = "double"

@@ -1,0 +1,374 @@
+{
+ "2024": {
+  "results_repo": "https://github.com/VNN-COMP/vnncomp2024_results.git",
+  "results_dir": "_vnncomp2024_results",
+  "results_commit": "9a8fb29efa1e7c3400c766b1624cf22e1b9dc384",
+  "benchmarks_dir": "_vnncomp2024",
+  "benchmarks_commit": "056a376df4d5e1cf290fc760600a99c1b2c8540e",
+  "tools": [
+   "alpha_beta_crown",
+   "cora",
+   "marabou",
+   "neuralsat",
+   "never2",
+   "nnenum",
+   "nnv",
+   "pyrat"
+  ],
+  "repo_benchmarks": [
+   "acasxu_2023",
+   "cctsdb_yolo_2023",
+   "cgan_2023",
+   "cifar100",
+   "collins_aerospace_benchmark",
+   "collins_rul_cnn_2023",
+   "cora",
+   "dist_shift_2023",
+   "linearizenn",
+   "lsnc",
+   "metaroom_2023",
+   "ml4acopf_2023",
+   "ml4acopf_2024",
+   "nn4sys_2023",
+   "safenlp",
+   "tinyimagenet",
+   "tllverifybench_2023",
+   "traffic_signs_recognition_2023",
+   "vggnet16_2023",
+   "vit_2023",
+   "yolo_2023"
+  ],
+  "map": {
+   "acasxu_2023": "acasxu_2023",
+   "yolo_2023": "yolo_2023"
+  },
+  "candidates": {},
+  "result_versions": {
+   "acasxu_2023": {
+    "alpha_beta_crown": {
+     "": 187
+    },
+    "cora": {
+     "": 187
+    },
+    "marabou": {
+     "": 187
+    },
+    "neuralsat": {
+     "": 187
+    },
+    "never2": {
+     "": 187
+    },
+    "nnenum": {
+     "": 187
+    },
+    "nnv": {
+     "": 187
+    },
+    "pyrat": {
+     "": 187
+    }
+   },
+   "yolo_2023": {
+    "alpha_beta_crown": {
+     "": 73
+    },
+    "neuralsat": {
+     "": 73
+    },
+    "pyrat": {
+     "": 73
+    }
+   }
+  }
+ },
+ "2025": {
+  "results_repo": "https://github.com/VNN-COMP/vnncomp2025_results.git",
+  "results_dir": "_vnncomp2025_results",
+  "results_commit": "ea89fbc2518b6729f17c96eeec22c56c88e496a9",
+  "benchmarks_dir": "_vnncomp2025",
+  "benchmarks_commit": "8b7b811b78ce6a329dc96f04ae6652da3c245948",
+  "tools": [
+   "alpha_beta_crown",
+   "cora",
+   "neuralsat",
+   "nnenum",
+   "nnv",
+   "pyrat",
+   "rover",
+   "sobolbox"
+  ],
+  "repo_benchmarks": [
+   "acasxu_2023",
+   "cctsdb_yolo_2023",
+   "cersyve",
+   "cgan_2023",
+   "cifar100_2024",
+   "collins_aerospace_benchmark",
+   "collins_rul_cnn_2022",
+   "cora_2024",
+   "dist_shift_2023",
+   "linearizenn_2024",
+   "lsnc_relu",
+   "malbeware",
+   "metaroom_2023",
+   "ml4acopf_2024",
+   "nn4sys",
+   "relusplitter",
+   "safenlp_2024",
+   "sat_relu",
+   "soundnessbench",
+   "test",
+   "tinyimagenet_2024",
+   "tllverifybench_2023",
+   "traffic_signs_recognition_2023",
+   "vggnet16_2022",
+   "vit_2023",
+   "yolo_2023"
+  ],
+  "map": {
+   "acasxu_2023": "acasxu_2023",
+   "yolo_2023": "yolo_2023"
+  },
+  "candidates": {},
+  "result_versions": {
+   "acasxu_2023": {
+    "alpha_beta_crown": {
+     "": 187
+    },
+    "cora": {
+     "": 187
+    },
+    "neuralsat": {
+     "": 187
+    },
+    "nnenum": {
+     "": 187
+    },
+    "nnv": {
+     "": 187
+    },
+    "pyrat": {
+     "": 187
+    },
+    "rover": {
+     "": 187
+    },
+    "sobolbox": {
+     "": 187
+    }
+   },
+   "yolo_2023": {
+    "alpha_beta_crown": {
+     "": 73
+    },
+    "neuralsat": {
+     "": 73
+    },
+    "nnv": {
+     "": 73
+    },
+    "pyrat": {
+     "": 73
+    },
+    "rover": {
+     "": 73
+    }
+   }
+  }
+ },
+ "2026": {
+  "results_repo": "https://github.com/VNN-COMP/vnncomp2026_results.git",
+  "results_dir": "_vnncomp2026_results",
+  "results_commit": "eea564f5d0a8751d8321a409214db14d03f452b8",
+  "benchmarks_dir": "_vnncomp2026",
+  "benchmarks_commit": "303f2327a8e8411efc4457da03d2016ce42733cf",
+  "tools": [
+   "act",
+   "agate",
+   "alpha_beta_crown",
+   "bright",
+   "cora",
+   "n2v",
+   "neuralsat",
+   "nnenum",
+   "nnv",
+   "pyrat",
+   "sobolbox",
+   "super_simple_vnn_comp",
+   "vibecheck"
+  ],
+  "repo_benchmarks": [
+   "acasxu_2023",
+   "adaptive_cruise_control_non_linear_2026",
+   "cctsdb_yolo_2023",
+   "cersyve",
+   "cgan2026",
+   "challenging_certified_training_2026",
+   "cifar100_2024",
+   "collins_aerospace_benchmark",
+   "collins_rul_cnn_2022",
+   "cora_2024",
+   "dist_shift_2023",
+   "isomorphic_acasxu_2026",
+   "linearizenn_2024",
+   "lsnc_relu",
+   "malbeware",
+   "metaroom_2023",
+   "ml4acopf_2024",
+   "monotonic_acasxu_2026",
+   "nn4sys",
+   "relusplitter_2026",
+   "safenlp_2024",
+   "sat_relu",
+   "smart_turn_multimodal_2026",
+   "soundnessbench_2026",
+   "test",
+   "tinyimagenet_2024",
+   "tllverifybench_2023",
+   "traffic_signs_recognition_2023",
+   "vggnet16_2022",
+   "vit_2023",
+   "yolo_2023"
+  ],
+  "map": {
+   "acasxu_2023": "acasxu_2023",
+   "yolo_2023": "yolo_2023",
+   "traffic_signs_recognition_2023": "traffic_signs_recognition_2023"
+  },
+  "candidates": {},
+  "result_versions": {
+   "acasxu_2023": {
+    "act": {
+     "2.0": 186,
+     "": 1
+    },
+    "agate": {
+     "2.0": 186,
+     "": 1
+    },
+    "alpha_beta_crown": {
+     "1.0": 186,
+     "": 1
+    },
+    "bright": {
+     "1.0": 186,
+     "": 1
+    },
+    "cora": {
+     "1.0": 186,
+     "": 1
+    },
+    "n2v": {
+     "2.0": 186,
+     "": 1
+    },
+    "neuralsat": {
+     "1.0": 186,
+     "": 1
+    },
+    "nnenum": {
+     "1.0": 186,
+     "": 1
+    },
+    "nnv": {
+     "1.0": 186,
+     "": 1
+    },
+    "pyrat": {
+     "1.0": 186,
+     "": 1
+    },
+    "sobolbox": {
+     "1.0": 186,
+     "": 1
+    },
+    "super_simple_vnn_comp": {
+     "1.0": 186,
+     "": 1
+    },
+    "vibecheck": {
+     "2.0": 186,
+     "": 1
+    }
+   },
+   "yolo_2023": {
+    "agate": {
+     "2.0": 72,
+     "": 1
+    },
+    "alpha_beta_crown": {
+     "1.0": 72,
+     "": 1
+    },
+    "n2v": {
+     "2.0": 72,
+     "": 1
+    },
+    "neuralsat": {
+     "1.0": 72,
+     "": 1
+    },
+    "nnenum": {
+     "1.0": 72,
+     "": 1
+    },
+    "nnv": {
+     "1.0": 72,
+     "": 1
+    },
+    "pyrat": {
+     "1.0": 72,
+     "": 1
+    },
+    "super_simple_vnn_comp": {
+     "1.0": 72,
+     "": 1
+    },
+    "vibecheck": {
+     "2.0": 72,
+     "": 1
+    }
+   },
+   "traffic_signs_recognition_2023": {
+    "agate": {
+     "2.0": 45,
+     "": 1
+    },
+    "alpha_beta_crown": {
+     "1.0": 45,
+     "": 1
+    },
+    "n2v": {
+     "2.0": 45,
+     "": 1
+    },
+    "neuralsat": {
+     "1.0": 45,
+     "": 1
+    },
+    "nnenum": {
+     "1.0": 45,
+     "": 1
+    },
+    "nnv": {
+     "1.0": 45,
+     "": 1
+    },
+    "pyrat": {
+     "1.0": 45,
+     "": 1
+    },
+    "super_simple_vnn_comp": {
+     "1.0": 45,
+     "": 1
+    },
+    "vibecheck": {
+     "2.0": 45,
+     "": 1
+    }
+   }
+  }
+ }
+}

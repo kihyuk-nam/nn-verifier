@@ -1,0 +1,16 @@
+# verifier 프로토타입 (nn_verifier) — 고정 버전. 2026-09-28, Windows 11 / Python 3.12.10에서 설치·확인.
+# 설치:  python -m pip install -r envs/requirements.txt
+# Windows: torch·onnxruntime은 VC++ 2015–2022 재배포 패키지 14.3x 이상 필요(winget install Microsoft.VCRedist.2015+.x64).
+# torch는 CPU 휠(GPU 사용 안 함). onnxruntime 버전은 반례 재검증(recheck)의 기준이라 고정하고 Result.env에 기록한다.
+# macOS 13(Ventura, 2026-10-02 HANDOFF-08 F6 실측): torch 2.14.0+cpu·onnxruntime 1.30.0은 macOS 14 이상 휠만 있어 설치 불가 →
+#   --extra-index-url 줄을 빼고 torch==2.11.0·onnxruntime==1.23.2(둘 다 이 OS의 최신)로 설치한다. 기준 플랫폼(Windows)의 고정판은 위 그대로이며,
+#   테스트의 "비트 동일"·고정 버전 단언은 기준 플랫폼에서만 그대로 적용된다(tests/conftest.py REFERENCE_PLATFORM, DECISIONS -92).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.0+cpu
+numpy==2.5.3
+scipy==1.18.1
+onnx==1.23.0
+onnxruntime==1.30.0
+z3-solver==5.1.0.0
+ortools==9.15.6755
+pytest==9.1.1
