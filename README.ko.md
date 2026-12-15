@@ -31,6 +31,7 @@ PYTHONPATH=src .venv/bin/python -m nn_verifier.run \
 - 설치 상세와 VNN-COMP 규약 스크립트 실행: [`docs/INSTALL.md`](docs/INSTALL.md)
 - 벤치마크 받기: [`benchmarks/README.md`](benchmarks/README.md)
 - Colab에서 실행: [`colab/nn_verifier_quickstart.ipynb`](colab/nn_verifier_quickstart.ipynb)
+- 남은 일: [`TODO.md`](TODO.md)
 - 테스트: `PYTHONPATH=src .venv/bin/python -m pytest` (벤치마크가 필요한 테스트는 자료가 없으면 skip)
 
 ## 문서

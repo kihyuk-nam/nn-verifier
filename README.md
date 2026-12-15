@@ -31,6 +31,7 @@ PYTHONPATH=src .venv/bin/python -m nn_verifier.run \
 - Installation details and the VNN-COMP scripts: [`docs/INSTALL.md`](docs/INSTALL.md)
 - Getting the benchmarks: [`benchmarks/README.md`](benchmarks/README.md)
 - Running on Colab: [`colab/nn_verifier_quickstart.ipynb`](colab/nn_verifier_quickstart.ipynb)
+- Open items: [`TODO.md`](TODO.md)
 - Tests: `PYTHONPATH=src .venv/bin/python -m pytest` (tests that need benchmark files are skipped when the files are absent)
 
 ## Documentation
