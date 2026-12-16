@@ -34,6 +34,20 @@ PYTHONPATH=src .venv/bin/python -m nn_verifier.run \
 - Open items: [`TODO.md`](TODO.md)
 - Tests: `PYTHONPATH=src .venv/bin/python -m pytest` (tests that need benchmark files are skipped when the files are absent)
 
+## Running the benchmarks
+
+Benchmarks are run one at a time and resume where they stopped. The 24 measured benchmarks fall into two sets by the device of the original measurement: 19 on CPU and 5 on a Colab T4 GPU. Pick a combination in this order of preference:
+
+| Priority | CPU set (19) | GPU set (5) |
+|---|---|---|
+| 1 (default) | your PC: `python scripts/run_benchmarks.py --group cpu` | [`colab/benchmarks_gpu5.ipynb`](colab/benchmarks_gpu5.ipynb) |
+| 2 | [`colab/benchmarks_cpu19.ipynb`](colab/benchmarks_cpu19.ipynb) | [`colab/benchmarks_gpu5.ipynb`](colab/benchmarks_gpu5.ipynb) |
+| experimental | either of the above | [`colab/benchmarks_cpu_extra5.ipynb`](colab/benchmarks_cpu_extra5.ipynb) (the GPU set on CPU; never measured) |
+
+- Combination 1 is how the numbers in `docs/RESULTS.md` were measured. Combination 2 needs no PC, but Colab CPUs are slower and more instances can time out.
+- `python scripts/run_benchmarks.py --list` shows every benchmark with its instance count and time budget; `--bench a,b` runs selected ones.
+- Scoring is not included. Details, time budgets and caveats: [`docs/REPRODUCE.md`](docs/REPRODUCE.md) (Korean).
+
 ## Documentation
 
 The documents below are written in Korean.
@@ -43,6 +57,7 @@ The documents below are written in Korean.
 | [`docs/overview.md`](docs/overview.md) | Design overview — requirements, design, implementation, experimental results, future work |
 | [`docs/code-spec.md`](docs/code-spec.md) | Code specification — modules, signatures, test names |
 | [`docs/RESULTS.md`](docs/RESULTS.md) | Supported operators and self-measured benchmark results |
+| [`docs/REPRODUCE.md`](docs/REPRODUCE.md) | How to run the benchmarks — combinations, time budgets, platform notes |
 | [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | Glossary |
 
 ## Correctness principles

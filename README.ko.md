@@ -34,6 +34,20 @@ PYTHONPATH=src .venv/bin/python -m nn_verifier.run \
 - 남은 일: [`TODO.md`](TODO.md)
 - 테스트: `PYTHONPATH=src .venv/bin/python -m pytest` (벤치마크가 필요한 테스트는 자료가 없으면 skip)
 
+## 벤치마크 돌리기
+
+벤치마크는 하나씩 돌리고, 끊기면 이어 달린다. 측정한 24개는 원 측정의 장치에 따라 두 묶음이다: CPU 19개와 Colab T4 GPU 5개. 아래 우선순위로 조합을 고른다.
+
+| 우선순위 | CPU 19개 | GPU 5개 |
+|---|---|---|
+| 1 (기본) | PC: `python scripts/run_benchmarks.py --group cpu` | [`colab/benchmarks_gpu5.ipynb`](colab/benchmarks_gpu5.ipynb) |
+| 2 | [`colab/benchmarks_cpu19.ipynb`](colab/benchmarks_cpu19.ipynb) | [`colab/benchmarks_gpu5.ipynb`](colab/benchmarks_gpu5.ipynb) |
+| 실험 | 위 둘 중 하나 | [`colab/benchmarks_cpu_extra5.ipynb`](colab/benchmarks_cpu_extra5.ipynb) (GPU 묶음을 CPU로, 측정한 적 없음) |
+
+- 조합 1이 `docs/RESULTS.md`를 잰 방식이다. 조합 2는 PC가 필요 없지만 Colab CPU가 느려 timeout이 늘 수 있다.
+- `python scripts/run_benchmarks.py --list`는 벤치마크별 인스턴스 수와 시간을 보여 준다. `--bench a,b`로 고른 것만 돌린다.
+- 채점은 포함하지 않는다. 상세·시간·주의 사항: [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
+
 ## 문서
 
 | 문서 | 내용 |
@@ -41,6 +55,7 @@ PYTHONPATH=src .venv/bin/python -m nn_verifier.run \
 | [`docs/overview.md`](docs/overview.md) | 설계 개요 — 요구사항, 기본·상세 설계, 구현, 실험 결과, 향후 과제 |
 | [`docs/code-spec.md`](docs/code-spec.md) | 코드 사양 — 모듈, 시그니처, 테스트 이름 |
 | [`docs/RESULTS.md`](docs/RESULTS.md) | 지원 연산과 벤치마크 자체 측정 결과 |
+| [`docs/REPRODUCE.md`](docs/REPRODUCE.md) | 벤치마크 실행 안내 — 조합, 시간, 플랫폼 |
 | [`docs/GLOSSARY.md`](docs/GLOSSARY.md) | 용어 |
 
 ## 정확성 원칙

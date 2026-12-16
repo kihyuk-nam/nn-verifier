@@ -75,10 +75,6 @@ VNN-COMP 2026 벤치마크 30개 가운데 적재·명세 파싱·지원 검사�
 
 ## 5. 재현
 
-```bash
-# 벤치마크 받기: benchmarks/README.md
-PYTHONPATH=src python scripts/tools/bench_run.py --help      # 벤치마크 하나를 프리셋으로 실행
-PYTHONPATH=src python scripts/tools/scoring_9f.py --help     # 주최 측 채점 스크립트로 채점
-```
+벤치마크를 직접 돌리는 방법은 [`REPRODUCE.md`](REPRODUCE.md)에 있다(PC 스크립트 `scripts/run_benchmarks.py`, Colab 노트북 세 개, 장치 조합과 시간).
 
-프리셋(벤치마크별 옵션)은 `scripts/presets.json`에 있다. GPU 프리셋은 `<이름>@cuda` 항목이다.
+채점은 `scripts/tools/scoring_9f.py`가 주최 측 채점 스크립트를 불러서 한다. 주최 측 결과 저장소를 따로 받아야 한다. 프리셋(벤치마크별 옵션)은 `scripts/presets.json`에 있고, GPU 프리셋은 `<이름>@cuda` 항목이다.
