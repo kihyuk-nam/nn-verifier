@@ -14,6 +14,8 @@
   python scripts/run_benchmarks.py --group gpu --device cuda            # GPU 5개(T4 등)
   python scripts/run_benchmarks.py --all [--device cpu]                 # 24개 전부
   선택: --out-dir DIR(기본 results/run) · --threads N · --workers N · --limit N(벤치마크마다 앞의 N건만) · --no-fetch
+  기록: --push-to DIR — 자기 결과 저장소의 로컬 clone 폴더. 벤치마크 하나가 끝날 때마다 그 CSV를 DIR/<--push-subdir>/에 복사해
+        commit·push한다(자기 git 인증을 그대로 쓴다). 이 저장소 안의 폴더는 받지 않는다. push가 실패해도 실행은 계속한다.
 """
 
 from __future__ import annotations
@@ -22,6 +24,7 @@ import argparse
 import csv
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -75,8 +78,31 @@ def summarize(csv_path: Path) -> Counter:
     if csv_path.is_file():
         with open(csv_path, newline="", encoding="utf-8") as f:
             for r in csv.DictReader(f):
-                c[r.get("RESULT_STR", "?")] += 1
+                c[r.get("RESULT_STR") or "?"] += 1  # 잘린 줄(중간에 꺼진 경우)은 "?"로 센다
     return c
+
+
+def push_result(repo: Path, subdir: str, csv_path: Path, name: str) -> None:
+    """결과 CSV 하나를 사용자의 결과 저장소(로컬 clone)에 복사해 commit·push한다. 실패하면 경고만 하고 돌아온다."""
+    if not csv_path.is_file():
+        return
+    dst = repo / subdir
+    dst.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(csv_path, dst / csv_path.name)
+
+    def git(*args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
+
+    git("add", "--", str(Path(subdir) / csv_path.name))
+    if git("diff", "--cached", "--quiet").returncode == 0:
+        return  # 바뀐 것이 없다
+    r = git("commit", "-q", "-m", f"nn-verifier results: {name}")
+    if r.returncode == 0:
+        r = git("push", "-q")
+    if r.returncode != 0:
+        print(f"[warn] --push-to: git failed for {name} (the run continues; the CSV stays in {dst}): {(r.stderr or r.stdout).strip()[-300:]}", flush=True)
+    else:
+        print(f"[push] {name} -> {repo} ({subdir}/{csv_path.name})", flush=True)
 
 
 def main() -> int:
@@ -92,7 +118,16 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=None, help="기본: 표의 값(코어가 모자라면 1)")
     ap.add_argument("--limit", type=int, default=None, help="벤치마크마다 앞의 N건만")
     ap.add_argument("--no-fetch", action="store_true", help="내려받지 않음(이미 받은 것만)")
+    ap.add_argument("--push-to", default=None, help="자기 결과 저장소의 로컬 clone 폴더 — 벤치마크마다 CSV를 복사해 commit·push")
+    ap.add_argument("--push-subdir", default="nn-verifier-results", help="--push-to 저장소 안의 하위 폴더(기본 nn-verifier-results)")
     a = ap.parse_args()
+    push_repo = None
+    if a.push_to and not a.list:
+        push_repo = Path(a.push_to).resolve()
+        if not (push_repo / ".git").exists():
+            ap.error(f"--push-to {push_repo}: not a git clone (clone your own results repository first)")
+        if push_repo == ROOT or ROOT in push_repo.parents:
+            ap.error("--push-to must be outside this repository — results are not committed to nn-verifier itself")
 
     tab = load_table()
     rows = {b["name"]: b for b in tab["benchmarks"]}
@@ -146,6 +181,8 @@ def main() -> int:
         t0 = time.perf_counter()
         rc = subprocess.run(cmd, env=env, cwd=ROOT).returncode
         report.append((name, "ok" if rc == 0 else f"exit {rc}", summarize(out_csv), time.perf_counter() - t0))
+        if push_repo is not None:
+            push_result(push_repo, a.push_subdir, out_csv, name)
 
     print("\n===== summary =====")
     for name, st, c, wall in report:

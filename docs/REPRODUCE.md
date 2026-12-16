@@ -32,12 +32,14 @@ python scripts/run_benchmarks.py --bench cersyve,lsnc_relu    # 지정한 것만
 python scripts/run_benchmarks.py --group cpu                  # CPU 19개 전부
 python scripts/run_benchmarks.py --all                        # 24개 전부(CPU)
 python scripts/run_benchmarks.py --group gpu --device cuda    # GPU 5개(자기 GPU)
+python scripts/run_benchmarks.py --group cpu --push-to ../my-results   # 벤치마크마다 자기 저장소에 commit·push
 ```
 
 - 벤치마크는 처음 쓸 때 `benchmarks/_vnncomp2026`에 그 폴더만 받는다(sparse clone). `--no-fetch`로 끌 수 있다.
 - 결과는 `results/run/<벤치마크>.csv`(인스턴스당 한 줄)와 `results/run/<벤치마크>/`(인스턴스별 `result.json`·`out.txt`)에 쌓인다. `--out-dir`로 바꾼다.
 - **이어 달리기**: 같은 명령을 다시 실행하면 CSV에 있는 인스턴스는 건너뛴다. 중간에 꺼도 된다.
 - `--limit N`은 벤치마크마다 앞의 N건만 돌린다(동작 확인용).
+- **GitHub에 남기기**: `--push-to <폴더>`에 **자기 결과 저장소**의 로컬 clone을 주면, 벤치마크 하나가 끝날 때마다 그 CSV를 `<폴더>/nn-verifier-results/`에 복사해 commit·push한다(`--push-subdir`로 하위 폴더 변경). 자기 git 인증을 그대로 쓴다. 이 저장소 안의 폴더는 받지 않는다. push가 실패하면 경고만 내고 실행은 계속한다.
 - 설정은 원 측정과 같은 규칙이다: 명세 VNN-LIB 2.0, 프리셋은 `scripts/presets.json`의 `<이름>`(GPU는 `<이름>@cuda`, 없으면 `default`)에 `--cex-input strict --v2-strict-recheck`를 더한다. `threads`는 기계의 코어 수를 넘지 않게 줄인다.
 - Windows에서는 가상 환경의 파이썬으로 실행한다(예: `.venv\Scripts\python.exe scripts\run_benchmarks.py --group cpu`).
 
