@@ -94,13 +94,14 @@ def push_result(repo: Path, subdir: str, csv_path: Path, name: str) -> None:
         return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
 
     git("add", "--", str(Path(subdir) / csv_path.name))
-    if git("diff", "--cached", "--quiet").returncode == 0:
-        return  # 바뀐 것이 없다
-    r = git("commit", "-q", "-m", f"nn-verifier results: {name}")
-    if r.returncode == 0:
-        r = git("push", "-q")
+    changed = git("diff", "--cached", "--quiet").returncode != 0
+    r = git("commit", "-q", "-m", f"nn-verifier results: {name}") if changed else None
+    if r is None or r.returncode == 0:
+        r = git("push", "-q")  # 바뀐 것이 없어도 push는 한다 — 앞에서 push에 실패한 커밋이 남아 있을 수 있다
     if r.returncode != 0:
         print(f"[warn] --push-to: git failed for {name} (the run continues; the CSV stays in {dst}): {(r.stderr or r.stdout).strip()[-300:]}", flush=True)
+    elif not changed:
+        return
     else:
         print(f"[push] {name} -> {repo} ({subdir}/{csv_path.name})", flush=True)
 
