@@ -52,7 +52,8 @@ python scripts/run_benchmarks.py --group cpu --push-to ../my-results   # 벤치�
 | [`benchmarks_cpu_extra5.ipynb`](https://colab.research.google.com/github/kihyuk-nam/nn-verifier/blob/main/colab/benchmarks_cpu_extra5.ipynb) | CPU | (실험) GPU 5개를 CPU로 |
 
 - 구성은 같다: 셀 0 설정 → 셀 1 설치 → 셀 2 기록 위치 → **벤치마크마다 셀 하나** → 여러 개 실행 셀 → 요약 셀.
-- **기록 위치**(셀 0의 `RECORD`): `"drive"`(Google Drive, 기본) · `"github"`(자기 저장소, 토큰은 Colab 보안 비밀 `GH_TOKEN`) · `"local"`(세션이 끝나면 사라짐).
+- **기록 위치**(셀 0의 `RECORD`): `"drive"`(Google Drive, 기본) · `"github"`(자기 저장소, 토큰은 Colab 보안 비밀 `GH_TOKEN`) · `"local"`(세션이 끝나면 사라짐). Drive는 실행한 사람의 계정에 마운트된다.
+- **실행 폴더**: 결과는 `<기록 위치>/<노트북 이름>-<날짜>/`에 쌓인다(같은 날 두 번째부터 `-02`). 셀 2는 가장 최근 폴더를 자동으로 이어 달리고, 셀 0의 `NEW_RUN = True`로 새 실행을 시작한다. 날짜는 Colab 시계(UTC) 기준이다.
 - **세션 제한**: 무료 Colab의 실행 시간 상한과 유휴 종료 시간은 고정되어 있지 않다. 세션 안에 끝난다고 가정하지 않는다. 끊기면 셀 0~2를 다시 실행하고 같은 벤치마크 셀을 다시 누르면 이어 달린다. 결과를 Drive나 GitHub에 둬야 이어 달릴 수 있다.
 - 노트북은 `colab/make_notebooks.py`가 `scripts/benchmarks.json`에서 만든다. 표를 고치면 다시 생성한다.
 - 처음이면 [`nn_verifier_quickstart.ipynb`](https://colab.research.google.com/github/kihyuk-nam/nn-verifier/blob/main/colab/nn_verifier_quickstart.ipynb)(toy + ACAS Xu 한 건)로 설치를 먼저 확인한다.
